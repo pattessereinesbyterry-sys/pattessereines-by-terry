@@ -501,6 +501,82 @@
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
+    /* ── CARROUSEL DIPLÔMES ── */
+    .carousel {
+      position: relative;
+      margin-top: 18px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      border-radius: 12px;
+      border: 1px solid #dde6f5;
+      background: var(--bleu-pale);
+      box-shadow: 0 4px 16px rgba(26,58,107,0.12);
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 360px;
+      padding: 10px;
+    }
+    .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .car-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(26,58,107,0.8);
+      color: white;
+      font-size: 1.5em;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .car-btn:hover { background: var(--bleu-fonce); }
+    .car-btn.prev { left: 8px; }
+    .car-btn.next { right: 8px; }
+    .car-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .car-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #c5d3ec;
+      cursor: pointer;
+    }
+    .car-dot.active { background: var(--bleu-fonce); }
+    .car-caption {
+      text-align: center;
+      font-size: 0.85em;
+      color: #6b7a99;
+      font-style: italic;
+      margin-top: 6px;
+    }
   </style>
 </head>
 
@@ -531,6 +607,20 @@
       <p>Alors j'ai cherché. J'ai compris nos erreurs. Et j'ai commencé le travail. Aujourd'hui Radja va de mieux en mieux — mais c'est un travail quotidien, et je ne changerais ça pour rien au monde.</p>
       <p>C'est elle qui m'a amenée là où je suis. C'est pour elle, et pour tous les chiens comme elle, que je me suis formée. Parce qu'aimer son chien ne suffit pas toujours. Mais comprendre — ça change tout. 🐾</p>
       <p style="font-size:0.9em; color:#6b7a99;">Certifiée <a href="https://accefe.com/les-specialistes-canins-en-france-certifies-par-laccefe/" target="_blank" rel="noopener" style="color:var(--bleu-moyen); text-decoration:underline;">Éducatrice Canine Professionnelle par l'Accefe</a> — formation axée sur le travail du chien en ville, les ordres de base, le clicker training et le main training.</p>
+      <div class="carousel" id="diplomes" aria-label="Mes diplômes et certifications">
+        <div class="carousel-track">
+        <a class="slide" href="diplome-1.jpeg" target="_blank" rel="noopener"><img src="diplome-1.jpeg" alt="Diplôme ou certification de Terry (1)"></a>
+        <a class="slide" href="diplome-2.jpeg" target="_blank" rel="noopener"><img src="diplome-2.jpeg" alt="Diplôme ou certification de Terry (2)"></a>
+        <a class="slide" href="diplome-3.jpeg" target="_blank" rel="noopener"><img src="diplome-3.jpeg" alt="Diplôme ou certification de Terry (3)"></a>
+        <a class="slide" href="diplome-4.jpeg" target="_blank" rel="noopener"><img src="diplome-4.jpeg" alt="Diplôme ou certification de Terry (4)"></a>
+        <a class="slide" href="diplome-5.jpeg" target="_blank" rel="noopener"><img src="diplome-5.jpeg" alt="Diplôme ou certification de Terry (5)"></a>
+        <a class="slide" href="diplome-6.jpeg" target="_blank" rel="noopener"><img src="diplome-6.jpeg" alt="Diplôme ou certification de Terry (6)"></a>
+        </div>
+        <button class="car-btn prev" type="button" aria-label="Diplôme précédent">‹</button>
+        <button class="car-btn next" type="button" aria-label="Diplôme suivant">›</button>
+        <div class="car-dots"></div>
+        <p class="car-caption">Mes diplômes et certifications</p>
+      </div>
       <div class="highlight-box">📅 Prendre rendez-vous, c'est investir dans une relation sereine et durable.</div>
     </div>
   </div>
@@ -545,7 +635,7 @@
   <!-- GALERIE -->
   <div class="dog-gallery">
     <div class="dog-gallery-item">
-      <img src="chiens-1.jpeg" alt="Chiots">
+      <img src="chiens-1.jpeg" alt="Chiots en socialisation">
       <div class="caption">Socialisation entre chiots 🐾</div>
     </div>
     <div class="dog-gallery-item">
@@ -553,8 +643,8 @@
       <div class="caption">Un regard plein de confiance ✨</div>
     </div>
     <div class="dog-gallery-item">
-      <img src="chien-3.JPG" alt="Chien en ville">
-      <div class="caption">Chien en ville 🌿</div>
+      <img src="chiens-3.jpeg" alt="Balade en forêt">
+      <div class="caption">Balade et rappel en nature 🌿</div>
     </div>
   </div>
 </section>
@@ -595,12 +685,12 @@
   <div class="grid" style="margin-bottom:24px;">
     <div class="card">
       <h3>Séance bilan</h3>
-      <p class="duree"></p>
+      <p class="duree">⏱ 1h30 à 2h</p>
       <div class="price">60 €</div>
     </div>
     <div class="card">
       <h3>Séance éducation</h3>
-      <p class="duree"></p>
+      <p class="duree">⏱ 1h à 1h30</p>
       <div class="price">55 €</div>
     </div>
     <div class="card">
@@ -752,6 +842,65 @@
     document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
     if (!isOpen) item.classList.add('open');
   }
+</script>
+
+
+<script>
+  (function () {
+    var root = document.getElementById('diplomes');
+    if (!root) return;
+    var track = root.querySelector('.carousel-track');
+    var dotsBox = root.querySelector('.car-dots');
+    var prev = root.querySelector('.prev');
+    var next = root.querySelector('.next');
+    var timer = null;
+
+    function init() {
+      // Retire les emplacements dont la photo n'existe pas
+      Array.prototype.slice.call(track.querySelectorAll('.slide')).forEach(function (sl) {
+        var img = sl.querySelector('img');
+        if (!img.complete || img.naturalWidth === 0) sl.remove();
+      });
+      var slides = track.querySelectorAll('.slide');
+      if (slides.length === 0) { root.style.display = 'none'; return; }
+      if (slides.length === 1) { prev.style.display = next.style.display = 'none'; return; }
+
+      slides.forEach(function (_, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'car-dot';
+        d.setAttribute('aria-label', 'Diplôme ' + (i + 1));
+        d.onclick = function () { stop(); go(i); };
+        dotsBox.appendChild(d);
+      });
+
+      function index() { return Math.round(track.scrollLeft / track.clientWidth); }
+      function go(i) {
+        var n = slides.length;
+        track.scrollTo({ left: ((i + n) % n) * track.clientWidth, behavior: 'smooth' });
+      }
+      function refresh() {
+        var i = index();
+        dotsBox.querySelectorAll('.car-dot').forEach(function (d, k) {
+          d.classList.toggle('active', k === i);
+        });
+      }
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+      track.addEventListener('scroll', refresh);
+      prev.onclick = function () { stop(); go(index() - 1); };
+      next.onclick = function () { stop(); go(index() + 1); };
+      track.addEventListener('pointerdown', stop);
+      refresh();
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = setInterval(function () { go(index() + 1); }, 5000);
+      }
+    }
+
+    if (document.readyState === 'complete') init();
+    else window.addEventListener('load', init);
+  })();
 </script>
 
 </body>
